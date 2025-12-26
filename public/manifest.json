@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Outreach Cursor Agent",
+  "version": "0.1.0",
+  "description": "AI-powered assistant for drafting LinkedIn outreach messages",
+  "permissions": [
+    "activeTab",
+    "sidePanel",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*"
+  ],
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "Outreach Agent"
+  },
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["assets/content.js"]
+    }
+  ],
+  "side_panel": {
+    "default_path": "src/popup/index.html"
+  }
+}
